@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useUI } from '@/lib/ui-store'
 import { CloseButton, Sheet } from '@/components/ui/Sheet'
-import { BriefForm } from '@/components/BriefForm'
+import { HubSpotForm } from '@/components/HubSpotForm'
 
 /** The brief form in a bottom sheet, opened from "Plan your show" anywhere on the site. */
 export function ContactSheet() {
@@ -30,7 +30,8 @@ export function ContactSheet() {
           </div>
           <CloseButton onClick={close} />
         </div>
-        <BriefForm key={`${open}-${contactPackage ?? ''}`} id="sheet" sentTo={sentTo} onSent={setSentTo} onBack={close} preselect={contactPackage} />
+        {/* Mounted only while open, so HubSpot's script loads on first use and the form starts fresh each time. */}
+        {open && <HubSpotForm key={contactPackage ?? 'all'} onSubmitted={() => setSentTo('')} />}
       </div>
     </Sheet>
   )

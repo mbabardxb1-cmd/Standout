@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { CONTACT } from '@/lib/content'
 import { PageShell, PageHero } from '@/components/PageShell'
-import { BriefForm } from '@/components/BriefForm'
+import { HubSpotForm } from '@/components/HubSpotForm'
 import { StepIcon } from '@/components/ui/StepIcon'
 
 const NEXT = [
@@ -28,7 +28,7 @@ export function ContactPage() {
                 {sentTo === null ? 'Your brief' : `Thanks${sentTo ? `, ${sentTo}` : ''}.`}
               </h2>
             </div>
-            <BriefForm id="page" sentTo={sentTo} onSent={setSentTo} />
+            <HubSpotForm onSubmitted={() => setSentTo('')} />
           </div>
 
           <aside className="flex flex-col gap-10 lg:pt-6">
