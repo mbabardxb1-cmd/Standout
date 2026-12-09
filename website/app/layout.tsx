@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import Script from 'next/script'
 import { Funnel_Display, Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 
@@ -18,6 +17,11 @@ export const viewport: Viewport = { themeColor: '#050A18' }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${funnel.variable} ${geist.variable} ${geistMono.variable}`}>
+      <head>
+        {/* Start of HubSpot Embed Code (tracking, portal 4721192) */}
+        <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/4721192.js" />
+        {/* End of HubSpot Embed Code */}
+      </head>
       <body>
         <script
           dangerouslySetInnerHTML={{
@@ -25,8 +29,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         {children}
-        {/* HubSpot tracking code (portal 4721192): visitor tracking, analytics and HubSpot chat on every page. */}
-        <Script id="hs-script-loader" src="https://js.hs-scripts.com/4721192.js" strategy="afterInteractive" />
       </body>
     </html>
   )
